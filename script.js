@@ -31,7 +31,6 @@ function executarCalculadoraDescontos() {
     const precoOriginal = parseFloat(prompt("Digite o preço original do produto (R$):"));
     const percentualDesconto = parseFloat(prompt("Digite o percentual de desconto (%):"));
 
-    // Validação de dados
     if (isNaN(precoOriginal) || precoOriginal <= 0 || isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100) {
         alert("Erro: Por favor, insira valores válidos (preço maior que zero e desconto entre 0 e 100%).");
         return;
@@ -59,7 +58,6 @@ function executarCalculadoraParcelas() {
     const valorCompra = parseFloat(prompt("Digite o valor total da compra (R$):"));
     const parcelas = parseInt(prompt("Digite a quantidade de parcelas:"));
 
-    // Validação de dados
     if (isNaN(valorCompra) || valorCompra <= 0 || isNaN(parcelas) || parcelas <= 0) {
         alert("Erro: Valor da compra ou quantidade de parcelas inválida! Ambos devem ser maiores que zero.");
         return;
@@ -76,7 +74,7 @@ function executarCalculadoraParcelas() {
 }
 
 // ============================================================
-// C) SIMULADOR DE INVESTIMENTOS (Utiliza laço FOR)
+// C) SIMULADOR DE INVESTIMENTOS
 // ============================================================
 function executarSimuladorInvestimentos() {
     const valorInicial = parseFloat(prompt("Digite o valor inicial do investimento (R$):"));
@@ -92,9 +90,7 @@ function executarSimuladorInvestimentos() {
     let saldoAcumulado = valorInicial;
     const taxaDecimal = taxaMensal / 100;
 
-    // Estrutura de repetição FOR exigida
     for (let i = 1; i <= meses; i++) {
-        // Primeiro aplica o rendimento sobre o saldo atual, depois soma o aporte ao final do mês
         saldoAcumulado = saldoAcumulado + (saldoAcumulado * taxaDecimal) + aporteMensal;
     }
 
@@ -110,29 +106,74 @@ function executarSimuladorInvestimentos() {
 }
 
 // ============================================================
-// D) DIVISOR DE DESPESAS (Utiliza laço DO...WHILE)
+// D) DIVISOR DE DESPESAS (ENTREGA 2: ARRAYS E OBJETOS)
 // ============================================================
+
+function calcularTotalDespesas(listaDespesas) {
+    let total = 0;
+    for (let i = 0; i < listaDespesas.length; i++) {
+        total += listaDespesas[i].valor;
+    }
+    return total;
+}
+
+function gerarDetalhamentoDespesas(listaDespesas) {
+    let texto = "";
+    for (let i = 0; i < listaDespesas.length; i++) {
+        texto += `- ${listaDespesas[i].descricao}: R$ ${listaDespesas[i].valor.toFixed(2)}\n`;
+    }
+    return texto;
+}
+
 function executarDivisorDespesas() {
-    let totalDespesas = 0;
-    let valorDigitado;
+    const despesas = [];
+    let continuar = true;
 
-    // Estrutura de repetição DO...WHILE exigida
-    do {
-        valorDigitado = parseFloat(prompt("Digite o valor da despesa (ou digite 0 para encerrar e calcular):"));
+    while (continuar) {
+        const descricao = prompt("Digite a descrição da despesa (ex: Almoço, Mercado):");
 
-        if (isNaN(valorDigitado) || valorDigitado < 0) {
-            alert("Valor inválido! Digite um número positivo ou 0 para sair.");
-        } else if (valorDigitado > 0) {
-            totalDespesas += valorDigitado;
+        if (descricao === null) {
+            // Se o usuário clicar em Cancelar na primeira janela, sai do loop
+            break;
         }
-    } while (valorDigitado !== 0);
 
-    if (totalDespesas === 0) {
-        alert("Nenhuma despesa foi registada.");
+        if (descricao.trim() === "") {
+            alert("Erro: A descrição da despesa não pode ficar vazia.");
+            continue;
+        }
+
+        const entradaValor = prompt(`Digite o valor para "${descricao}" (R$):`);
+        
+        if (entradaValor === null) {
+            break;
+        }
+
+        // Troca vírgula por ponto antes de converter para número
+        const valor = parseFloat(entradaValor.replace(",", "."));
+
+        if (isNaN(valor) || valor <= 0) {
+            alert("Erro: O valor da despesa deve ser maior que zero.");
+            continue;
+        }
+
+        // Adiciona o objeto ao array
+        despesas.push({
+            descricao: descricao.trim(),
+            valor: valor
+        });
+
+        // Pergunta se deseja continuar (OK = Sim, Cancelar = Não)
+        continuar = confirm("Despesa adicionada!\n\nClique em OK para adicionar OUTRA despesa.\nClique em CANCELAR para finalizar e calcular.");
+    }
+
+    if (despesas.length === 0) {
+        alert("Nenhuma despesa foi cadastrada.");
         return;
     }
 
-    const qtdPessoas = parseInt(prompt(`Total acumulado: R$ ${totalDespesas.toFixed(2)}\nQuantas pessoas vão dividir a conta?`));
+    const totalDespesas = calcularTotalDespesas(despesas);
+    const entradaPessoas = prompt(`Total acumulado: R$ ${totalDespesas.toFixed(2)}\nQuantas pessoas vão dividir a conta?`);
+    const qtdPessoas = parseInt(entradaPessoas);
 
     if (isNaN(qtdPessoas) || qtdPessoas <= 0) {
         alert("Erro: A quantidade de pessoas deve ser maior que zero.");
@@ -140,9 +181,11 @@ function executarDivisorDespesas() {
     }
 
     const valorPorPessoa = totalDespesas / qtdPessoas;
+    const detalhamento = gerarDetalhamentoDespesas(despesas);
 
     alert(
-        `--- DIVISÃO DE DESPESAS ---\n` +
+        `--- RESUMO DA DIVISÃO DE DESPESAS ---\n\n` +
+        `Detalhamento:\n${detalhamento}\n` +
         `Total das despesas: R$ ${totalDespesas.toFixed(2)}\n` +
         `Quantidade de pessoas: ${qtdPessoas}\n` +
         `Valor por pessoa: R$ ${valorPorPessoa.toFixed(2)}`
