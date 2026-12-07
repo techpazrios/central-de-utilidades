@@ -11,27 +11,133 @@
     <header>
         <h1>Central de Utilidades</h1>
         <p>Ferramentas simples e práticas para resolver situações do dia a dia.</p>
+
+        <!-- Navegação entre as ferramentas -->
+        <nav class="menu-ferramentas" aria-label="Navegação das ferramentas">
+            <button type="button" class="nav-btn ativo" data-alvo="todas">Todas</button>
+            <button type="button" class="nav-btn" data-alvo="sec-descontos">Descontos</button>
+            <button type="button" class="nav-btn" data-alvo="sec-parcelas">Parcelas</button>
+            <button type="button" class="nav-btn" data-alvo="sec-investimentos">Investimentos</button>
+            <button type="button" class="nav-btn" data-alvo="sec-despesas">Divisor de Despesas</button>
+        </nav>
     </header>
 
-    <main>
-        <section class="intro">
-            <h2>Escolha uma ferramenta</h2>
-            <p>Clique numa das opções abaixo para iniciar o cálculo através das caixas de diálogo:</p>
-            
-            <div class="botoes-container">
-                <button onclick="iniciarSistema('1')">1. Calculadora de Descontos</button>
-                <button onclick="iniciarSistema('2')">2. Calculadora de Parcelas</button>
-                <button onclick="iniciarSistema('3')">3. Simulador de Investimentos</button>
-                <button onclick="iniciarSistema('4')">4. Divisor de Despesas</button>
-            </div>
+    <main class="grid-ferramentas">
+
+        <!-- A) CALCULADORA DE DESCONTOS -->
+        <section id="sec-descontos" class="card-ferramenta">
+            <h2>Calculadora de Descontos</h2>
+            <p class="descricao-ferramenta">Descubra quanto você economiza e o preço final de um produto.</p>
+
+            <form id="form-desconto" novalidate>
+                <div class="campo">
+                    <label for="preco-original">Preço original (R$)</label>
+                    <input type="number" id="preco-original" step="0.01" min="0.01" placeholder="Ex.: 200.00" required>
+                </div>
+
+                <div class="campo">
+                    <label for="percentual-desconto">Desconto (%)</label>
+                    <input type="number" id="percentual-desconto" step="0.01" min="0" max="100" placeholder="Ex.: 15" required>
+                </div>
+
+                <button type="submit">Calcular Desconto</button>
+            </form>
+
+            <div id="resultado-desconto" class="resultado" aria-live="polite"></div>
         </section>
+
+        <!-- B) CALCULADORA DE PARCELAS -->
+        <section id="sec-parcelas" class="card-ferramenta">
+            <h2>Calculadora de Parcelas</h2>
+            <p class="descricao-ferramenta">Calcule o valor de cada parcela de uma compra sem juros.</p>
+
+            <form id="form-parcelas" novalidate>
+                <div class="campo">
+                    <label for="valor-compra">Valor total da compra (R$)</label>
+                    <input type="number" id="valor-compra" step="0.01" min="0.01" placeholder="Ex.: 1200.00" required>
+                </div>
+
+                <div class="campo">
+                    <label for="qtd-parcelas">Quantidade de parcelas</label>
+                    <input type="number" id="qtd-parcelas" step="1" min="1" placeholder="Ex.: 6" required>
+                </div>
+
+                <button type="submit">Calcular Parcelas</button>
+            </form>
+
+            <div id="resultado-parcelas" class="resultado" aria-live="polite"></div>
+        </section>
+
+        <!-- C) SIMULADOR DE INVESTIMENTOS -->
+        <section id="sec-investimentos" class="card-ferramenta">
+            <h2>Simulador de Investimentos</h2>
+            <p class="descricao-ferramenta">Simule o crescimento do seu investimento ao longo dos meses.</p>
+
+            <form id="form-investimentos" novalidate>
+                <div class="campo">
+                    <label for="valor-inicial">Investimento inicial (R$)</label>
+                    <input type="number" id="valor-inicial" step="0.01" min="0" placeholder="Ex.: 1000.00" required>
+                </div>
+
+                <div class="campo">
+                    <label for="aporte-mensal">Aporte mensal (R$)</label>
+                    <input type="number" id="aporte-mensal" step="0.01" min="0" placeholder="Ex.: 200.00" required>
+                </div>
+
+                <div class="campo">
+                    <label for="taxa-mensal">Taxa de rendimento mensal (%)</label>
+                    <input type="number" id="taxa-mensal" step="0.01" min="0" placeholder="Ex.: 1.00" required>
+                </div>
+
+                <div class="campo">
+                    <label for="periodo-meses">Período (meses)</label>
+                    <input type="number" id="periodo-meses" step="1" min="1" placeholder="Ex.: 12" required>
+                </div>
+
+                <button type="submit">Simular Investimento</button>
+            </form>
+
+            <div id="resultado-investimentos" class="resultado" aria-live="polite"></div>
+        </section>
+
+        <!-- D) DIVISOR DE DESPESAS -->
+        <section id="sec-despesas" class="card-ferramenta">
+            <h2>Divisor de Despesas</h2>
+            <p class="descricao-ferramenta">Adicione despesas, remova se precisar e divida entre os participantes.</p>
+
+            <form id="form-adicionar-despesa" novalidate>
+                <div class="campo">
+                    <label for="descricao-despesa">Descrição da despesa</label>
+                    <input type="text" id="descricao-despesa" placeholder="Ex.: Almoço, Mercado" required>
+                </div>
+
+                <div class="campo">
+                    <label for="valor-despesa">Valor da despesa (R$)</label>
+                    <input type="number" id="valor-despesa" step="0.01" min="0.01" placeholder="Ex.: 80.00" required>
+                </div>
+
+                <button type="submit">Adicionar Despesa</button>
+            </form>
+
+            <div class="lista-despesas-box">
+                <h3>Despesas cadastradas</h3>
+                <ul id="lista-despesas"></ul>
+            </div>
+
+            <div class="campo divisao-pessoas-box">
+                <label for="qtd-pessoas">Quantidade de pessoas</label>
+                <input type="number" id="qtd-pessoas" step="1" min="1" value="1" required>
+            </div>
+
+            <div id="resultado-despesas" class="resultado" aria-live="polite"></div>
+        </section>
+
     </main>
 
     <footer>
         <p>© 2026 – Central de Utilidades | Desenvolvido por Cayo Rios</p>
     </footer>
 
-    <!-- Ligação com o arquivo JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
